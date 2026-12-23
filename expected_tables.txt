@@ -1,0 +1,121 @@
+Table 3 (clean orig, clean dedup, worst orig, worst dedup)
+word 0.556 0.514 0.370 0.359
+char 0.550 0.522 0.426 0.416
+bpe 0.544 0.518 0.399 0.392
+chi2 0.522 0.510 0.389 0.381
+ga 0.511 0.497 0.374 0.363
+
+Table 4 extra cells {'tr_dedup_te_orig': {'word': 0.555, 'char': 0.558}, 'tr_orig_te_dedup': {'word': 0.514, 'char': 0.512}}
+
+Table 5
+word leaked 219 0.680 [0.612 0.745] accuracy 0.78
+word unleaked 730 0.514 [0.479 0.551] accuracy 0.64
+word all 949 0.556 [0.523 0.588] accuracy 0.67
+char leaked 219 0.669 [0.602 0.734] accuracy 0.78
+char unleaked 730 0.512 [0.477 0.547] accuracy 0.63
+char all 949 0.550 [0.518 0.582] accuracy 0.66
+
+Table 6
+word 0.514±0.000 0.514±0.000 0.515±0.000 0.441±0.016 0.359±0.016 worst +0.359 (+0.347, +0.371) fit 0.10s
+char 0.522±0.000 0.517±0.000 0.524±0.000 0.487±0.016 0.416±0.016 worst +0.416 (+0.402, +0.430) fit 0.40s
+bpe 0.518±0.000 0.501±0.000 0.518±0.000 0.449±0.017 0.392±0.019 worst +0.392 (+0.379, +0.404) fit 0.10s
+chi2 0.510±0.000 0.517±0.000 0.510±0.000 0.460±0.013 0.381±0.015 worst +0.381 (+0.366, +0.397) fit 0.24s
+ga 0.497±0.010 0.501±0.009 0.497±0.010 0.445±0.014 0.363±0.016 worst +0.363 (+0.348, +0.377) fit 13.35s
+
+Table 7
+char word clean|0 +0.009 (-0.029, +0.047) SDtest 0.019 SDdraw 0.000 first higher 100% Holm p 1.000 
+char word typos|0.2 +0.046 (+0.026, +0.064) SDtest 0.009 SDdraw 0.018 first higher 98% Holm p 0.006 | drop -0.037 (-0.066, -0.007) Holm p 0.144
+char word combined|1.0 +0.057 (+0.043, +0.072) SDtest 0.007 SDdraw 0.020 first higher 100% Holm p 0.006 | drop -0.048 (-0.083, -0.012) Holm p 0.068
+char bpe clean|0 +0.004 (-0.035, +0.044) SDtest 0.020 SDdraw 0.000 first higher 100% Holm p 1.000 
+char bpe typos|0.2 +0.037 (+0.019, +0.055) SDtest 0.009 SDdraw 0.021 first higher 98% Holm p 0.006 | drop -0.033 (-0.064, -0.002) Holm p 0.304
+char bpe combined|1.0 +0.024 (+0.012, +0.037) SDtest 0.006 SDdraw 0.022 first higher 87% Holm p 0.006 | drop -0.020 (-0.057, +0.018) Holm p 1.000
+bpe word typos|0.2 +0.008 (-0.013, +0.029) SDtest 0.010 SDdraw 0.021 first higher 70% Holm p 1.000 | drop -0.004 (-0.035, +0.027) Holm p 1.000
+bpe word combined|1.0 +0.033 (+0.017, +0.049) SDtest 0.007 SDdraw 0.022 first higher 92% Holm p 0.006 | drop -0.028 (-0.065, +0.009) Holm p 0.775
+ga chi2 clean|0 -0.013 (-0.032, +0.005) SDtest 0.007 SDdraw 0.010 first higher 20% Holm p 0.640 
+ga chi2 typos|0.2 -0.015 (-0.024, -0.007) SDtest 0.003 SDdraw 0.013 first higher 13% Holm p 0.006 | drop +0.002 (-0.013, +0.018) Holm p 1.000
+ga chi2 combined|1.0 -0.019 (-0.026, -0.012) SDtest 0.002 SDdraw 0.015 first higher 12% Holm p 0.006 | drop +0.006 (-0.013, +0.024) Holm p 1.000
+ga char clean|0 -0.026 (-0.058, +0.006) SDtest 0.016 SDdraw 0.010 first higher 0% Holm p 0.640 
+ga char typos|0.2 -0.042 (-0.058, -0.025) SDtest 0.008 SDdraw 0.019 first higher 2% Holm p 0.006 | drop +0.016 (-0.008, +0.041) Holm p 0.964
+ga char combined|1.0 -0.054 (-0.066, -0.041) SDtest 0.006 SDdraw 0.019 first higher 0% Holm p 0.006 | drop +0.028 (-0.004, +0.059) Holm p 0.568
+
+Table 8 and mitigation differences
+word clean|0 0.514±0.000; digit3|1.0 0.521±0.000; special_removal|1.0 0.514±0.000; keyboard|0.05 0.493±0.012; keyboard|0.1 0.475±0.014; keyboard|0.2 0.446±0.016; realistic|0.5 0.477±0.014; realistic|1.0 0.448±0.015;
+word_fold clean|0 0.529±0.000; digit3|1.0 0.529±0.000; special_removal|1.0 0.529±0.000; keyboard|0.05 0.511±0.012; keyboard|0.1 0.491±0.013; keyboard|0.2 0.454±0.015; realistic|0.5 0.490±0.014; realistic|1.0 0.454±0.015;
+word_aug clean|0 0.514±0.006; digit3|1.0 0.515±0.006; special_removal|1.0 0.509±0.008; keyboard|0.05 0.494±0.012; keyboard|0.1 0.477±0.013; keyboard|0.2 0.446±0.014; realistic|0.5 0.477±0.014; realistic|1.0 0.445±0.016;
+char clean|0 0.522±0.000; digit3|1.0 0.519±0.000; special_removal|1.0 0.517±0.000; keyboard|0.05 0.515±0.011; keyboard|0.1 0.510±0.013; keyboard|0.2 0.495±0.015; realistic|0.5 0.511±0.013; realistic|1.0 0.492±0.016;
+char_fold clean|0 0.515±0.000; digit3|1.0 0.515±0.000; special_removal|1.0 0.515±0.000; keyboard|0.05 0.515±0.010; keyboard|0.1 0.510±0.013; keyboard|0.2 0.494±0.015; realistic|0.5 0.510±0.013; realistic|1.0 0.494±0.016;
+char_aug clean|0 0.512±0.007; digit3|1.0 0.513±0.007; special_removal|1.0 0.506±0.008; keyboard|0.05 0.509±0.011; keyboard|0.1 0.503±0.012; keyboard|0.2 0.488±0.015; realistic|0.5 0.504±0.012; realistic|1.0 0.486±0.015;
+word fold clean|0 +0.016 (-0.010, +0.042) Holm p 1.000
+word fold digit3|1.0 +0.008 (-0.017, +0.034) Holm p 1.000
+word fold special_removal|1.0 +0.015 (-0.010, +0.041) Holm p 1.000
+word fold keyboard|0.05 +0.017 (+0.001, +0.035) Holm p 1.000
+word fold keyboard|0.1 +0.015 (+0.003, +0.028) Holm p 0.397
+word fold keyboard|0.2 +0.008 (+0.000, +0.017) Holm p 1.000
+word fold realistic|0.5 +0.013 (+0.002, +0.025) Holm p 0.459
+word fold realistic|1.0 +0.006 (-0.002, +0.015) Holm p 1.000
+word aug clean|0 -0.000 (-0.017, +0.017) Holm p 1.000
+word aug digit3|1.0 -0.007 (-0.024, +0.010) Holm p 1.000
+word aug special_removal|1.0 -0.006 (-0.024, +0.013) Holm p 1.000
+word aug keyboard|0.05 +0.000 (-0.011, +0.012) Holm p 1.000
+word aug keyboard|0.1 +0.002 (-0.007, +0.011) Holm p 1.000
+word aug keyboard|0.2 -0.000 (-0.007, +0.007) Holm p 1.000
+word aug realistic|0.5 +0.000 (-0.009, +0.009) Holm p 1.000
+word aug realistic|1.0 -0.002 (-0.009, +0.004) Holm p 1.000
+char fold clean|0 -0.007 (-0.030, +0.017) Holm p 1.000
+char fold digit3|1.0 -0.004 (-0.027, +0.019) Holm p 1.000
+char fold special_removal|1.0 -0.002 (-0.025, +0.021) Holm p 1.000
+char fold keyboard|0.05 -0.001 (-0.018, +0.017) Holm p 1.000
+char fold keyboard|0.1 +0.000 (-0.014, +0.015) Holm p 1.000
+char fold keyboard|0.2 -0.001 (-0.012, +0.010) Holm p 1.000
+char fold realistic|0.5 -0.001 (-0.015, +0.013) Holm p 1.000
+char fold realistic|1.0 +0.002 (-0.008, +0.013) Holm p 1.000
+char aug clean|0 -0.011 (-0.031, +0.011) Holm p 1.000
+char aug digit3|1.0 -0.006 (-0.027, +0.016) Holm p 1.000
+char aug special_removal|1.0 -0.012 (-0.033, +0.011) Holm p 1.000
+char aug keyboard|0.05 -0.006 (-0.020, +0.007) Holm p 1.000
+char aug keyboard|0.1 -0.006 (-0.017, +0.004) Holm p 1.000
+char aug keyboard|0.2 -0.007 (-0.015, +0.001) Holm p 1.000
+char aug realistic|0.5 -0.007 (-0.018, +0.003) Holm p 1.000
+char aug realistic|1.0 -0.005 (-0.013, +0.003) Holm p 1.000
+
+Table 9
+dedup clean|0 word 0.514 char 0.522 bpe 0.518 chi2 0.510 ga 0.497
+dedup typos|0.2 word 0.441 char 0.487 bpe 0.449 chi2 0.460 ga 0.445
+dedup combined|1.0 word 0.359 char 0.416 bpe 0.392 chi2 0.381 ga 0.363
+    char word typos|0.2 +0.046 (+0.026, +0.064)
+    char word combined|1.0 +0.057 (+0.043, +0.072)
+    char bpe combined|1.0 +0.024 (+0.012, +0.037)
+    ga chi2 typos|0.2 -0.015 (-0.024, -0.007)
+    ga chi2 combined|1.0 -0.019 (-0.026, -0.012)
+majority clean|0 word 0.506 char 0.519 bpe 0.518 chi2 0.514 ga 0.499
+majority typos|0.2 word 0.439 char 0.486 bpe 0.452 chi2 0.461 ga 0.442
+majority combined|1.0 word 0.357 char 0.413 bpe 0.392 chi2 0.379 ga 0.359
+    char word typos|0.2 +0.047 (+0.028, +0.066)
+    char word combined|1.0 +0.057 (+0.042, +0.071)
+    char bpe combined|1.0 +0.022 (+0.009, +0.034)
+    ga chi2 typos|0.2 -0.019 (-0.027, -0.011)
+    ga chi2 combined|1.0 -0.020 (-0.026, -0.014)
+last clean|0 word 0.498 char 0.527 bpe 0.516 chi2 0.509 ga 0.487
+last typos|0.2 word 0.439 char 0.486 bpe 0.450 chi2 0.454 ga 0.433
+last combined|1.0 word 0.354 char 0.409 bpe 0.389 chi2 0.371 ga 0.353
+    char word typos|0.2 +0.047 (+0.027, +0.066)
+    char word combined|1.0 +0.055 (+0.041, +0.069)
+    char bpe combined|1.0 +0.020 (+0.008, +0.033)
+    ga chi2 typos|0.2 -0.021 (-0.030, -0.012)
+    ga chi2 combined|1.0 -0.018 (-0.028, -0.009)
+remove clean|0 word 0.498 char 0.505 bpe 0.522 chi2 0.502 ga 0.491
+remove typos|0.2 word 0.439 char 0.482 bpe 0.450 chi2 0.450 ga 0.438
+remove combined|1.0 word 0.357 char 0.410 bpe 0.383 chi2 0.371 ga 0.358
+    char word typos|0.2 +0.044 (+0.025, +0.062)
+    char word combined|1.0 +0.054 (+0.040, +0.068)
+    char bpe combined|1.0 +0.027 (+0.014, +0.040)
+    ga chi2 typos|0.2 -0.013 (-0.023, -0.003)
+    ga chi2 combined|1.0 -0.013 (-0.023, -0.003)
+conflicts removed from original splits: n 901 leaked 171
+word clean 0.577, loss after deduplication 0.079, leaked 1.000
+char clean 0.575, loss after deduplication 0.071, leaked 0.976
+bpe clean 0.574, loss after deduplication 0.052, leaked 0.892
+chi2 clean 0.546, loss after deduplication 0.044, leaked 0.818
+ga clean 0.526, loss after deduplication 0.035, leaked 0.725
+
+Table 10 {'word': (np.float64(65.3), np.float64(60.6)), 'char': (np.float64(64.6), np.float64(61.1)), 'bpe': (np.float64(63.2), np.float64(59.8)), 'chi2': (np.float64(63.4), np.float64(61.5)), 'ga': (np.float64(62.5), np.float64(60.3))}
